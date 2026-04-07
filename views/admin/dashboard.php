@@ -1,22 +1,17 @@
 <?php
 session_start();
-if (!isset($_SESSION['data'])) {
+
+if (!isset($_SESSION['data']) || $_SESSION['data']['role'] !== 'admin') {
   header("Location: ../login.php");
   exit;
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Dashboard Admin</title>
-</head>
-<body>
+<?php include '../templates/header.php'; ?>
+<?php include '../templates/sidebar.php'; ?>
 
-<h1>Dashboard Admin</h1>
-<p>Selamat datang, <?= $_SESSION['data']['nama_lengkap']; ?></p>
+<main class="content">
+  <h2>Dashboard Admin</h2>
+</main>
 
-<a href="../../controllers/c_login.php?aksi=logout">Logout</a>
-
-</body>
-</html>
+<?php include '../templates/footer.php'; ?>
